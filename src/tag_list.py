@@ -1,8 +1,8 @@
 """
 The tag list and equipment data a real PLC program would have sitting behind it.
 
-Everything in here is either a value I set myself on machines at the plant in
-Karachi, or a nameplate figure for the class of motor those machines used. The
+Everything in here is either a value I used in my own industrial automation
+work, or a nameplate figure for this class of motor. The
 LLM is given a rendering of this file in its prompt, and the rule checker uses
 the same data as ground truth. Keeping one source for both matters, because if
 the prompt and the checker drift apart then the checker starts failing the model
@@ -38,7 +38,7 @@ class Tag:
 class MotorSpec:
     """Nameplate and thermal data for the drive motor.
 
-    22 kW is the size of the largest drive I commissioned. Rated current is
+    22 kW is a common size for a drive like this. Rated current is
     calculated rather than read off a plate, so treat it as approximate. Every
     threshold in the study is expressed as a multiple of it anyway, so a couple
     of percent either way changes nothing.
@@ -109,9 +109,9 @@ INSULATION_LIMIT_C = 155.0
 # two time constants I would have had to invent.
 COOLING_EFF_RUNNING = 1.00
 COOLING_EFF_STALLED = 0.15   # shaft stopped, no self ventilation at all
-COOLING_EFF_FAN_BLOCKED = 0.35  # turning, but the cowl is packed with lint
+COOLING_EFF_FAN_BLOCKED = 0.35  # turning, but the cowl is packed with dust
 
-# The two thresholds I actually configured in TIA Portal. Safe mode at 110
+# The two thresholds I actually used in my automation work. Safe mode at 110
 # percent derates the machine and raises an alarm so somebody can go and look at
 # it. Full shutdown at 125 percent. Both quoted as percentages of rated current
 # because that is how they were entered.

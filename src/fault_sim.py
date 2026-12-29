@@ -223,7 +223,7 @@ def _current_profile(
         onset = start
 
     elif fault_type == "cooling_failure":
-        # Fan cowl packed with lint, which in a textile plant happens constantly.
+        # Fan cowl packed with dust, which happens often in a dusty room.
         # Current never moves. Any interlock watching only current is blind to
         # this no matter what threshold or delay you give it, and that is the
         # cleanest demonstration in the study of why parameters alone do not

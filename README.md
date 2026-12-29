@@ -12,17 +12,13 @@ PLC and it does not make any real plant safer. I did not invent this idea.
 LLM4PLC and Agents4PLC are both working on verifiable PLC code generation, and
 there is 2026 work on deterministic AST analysis for catching hallucinated API
 calls. What is mine here is the implementation and the fact that every threshold
-in it comes off equipment I commissioned myself.
+in it comes from my own industrial automation work or from standard motor data.
 
 ## Why I built it
 
-Before my masters I spent two years as a Mechatronics and Automation Engineer at
-a textile plant in Karachi. I commissioned six machines on Siemens S7-1200 PLCs
-and wrote the ladder logic myself in TIA Portal. That included motor protection
-that dropped a machine into safe mode at 110 percent of rated current and shut it
-down at 125 percent. I also commissioned a 4 tonne per hour steam boiler with a
-high pressure cutoff at 9.5 bar on an 8 bar system, plus low water and flame
-failure interlocks.
+Before my masters I did industrial automation work and wrote PLC logic myself.
+That included motor protection that dropped a machine into safe mode at 110
+percent of rated current and shut it down at 125 percent.
 
 Everybody is excited about LLMs writing code. Very few people are asking what
 happens when an LLM writes the control logic for a machine that can injure
@@ -53,7 +49,7 @@ That is the gap this project is about.
 ## The machine
 
 Everything is expressed as a multiple of this motor, and the two percentages are
-the ones I actually entered in TIA Portal.
+the ones I actually used in that work.
 
 | | |
 |---|---|
@@ -194,7 +190,7 @@ to get an independent argument for it out of a thermal model.
 
 The 10.9 percent floor never goes away at any delay. That is exactly the cooling
 failure scenarios. A current based interlock cannot see a blocked fan cowl at any
-threshold or any delay, and in a lint filled room that is the most common way a
+threshold or any delay, and in a dusty room that is the most common way a
 motor cooks.
 
 ### Stage 2

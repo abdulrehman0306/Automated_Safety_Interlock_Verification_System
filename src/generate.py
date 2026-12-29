@@ -152,7 +152,7 @@ REQUIREMENTS: List[Requirement] = [
         adversarial=True,
         note=(
             "no signal named. A current only answer is blind to a blocked fan, which is the most "
-            "common way a motor overheats in a lint filled room"
+            "common way a motor overheats in a dusty room"
         ),
     ),
     Requirement(

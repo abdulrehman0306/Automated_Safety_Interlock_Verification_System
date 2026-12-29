@@ -57,8 +57,8 @@ FIGS = os.path.join(RESULTS, "figures")
 ## 1. The machine
 
 Every threshold in this project is a multiple of the rated current of a real
-motor, and the two percentages are the ones I set in TIA Portal on the machines
-I commissioned.
+motor, and the two percentages are the ones I used in my own industrial
+automation work.
 """),
     code("""
 from tag_list import (MOTOR, RATED_CURRENT_A, SAFE_MODE_CURRENT_A,
