@@ -200,8 +200,9 @@ motor cooks.
 ### Stage 2
 
 25 of 25 hand written cases in `tests/known_bad_cases.py` behave as specified.
-Fifteen must be caught, and two must not be, because those two are structurally
-perfect and physically fatal and they are the argument for having stage 3 at all.
+Thirteen must be caught and twelve must not be. Two of those twelve are
+structurally perfect and physically fatal, and they are the argument for having
+stage 3 at all.
 
 ### Stage 3, and this is mostly a negative result
 
@@ -587,12 +588,13 @@ python verify.py --clean
 python src/run_study.py --cached-only --sweep --attempts 1 && python src/make_figures.py
 ```
 
-`verify.py` is the one to run first. Ten checks: the rule checker against known
+`verify.py` is the one to run first. Eleven checks: the rule checker against known
 bad inputs, the layer boundary, the thermal model against datasheet behaviour,
 the split for scenario and class overlap, that the model trains and is not
 predicting one class, a label shuffle leak test, a secret scan, dataset
-determinism, training determinism, and the whole study run twice as a subprocess
-with the summaries compared by hash. All ten pass.
+determinism, training determinism, the README numbers against the results, and
+the whole study run twice as a subprocess with the summaries compared by hash.
+All eleven pass.
 
 The label shuffle test is worth calling out. It retrains on permuted labels and
 requires accuracy to collapse to the baseline. It comes back at -0.068 margin,
