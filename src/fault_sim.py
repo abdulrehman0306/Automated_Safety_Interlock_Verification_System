@@ -36,7 +36,6 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from tag_list import (
-    COOLING_EFF_FAN_BLOCKED,
     COOLING_EFF_RUNNING,
     COOLING_EFF_STALLED,
     INSULATION_LIMIT_C,
@@ -375,7 +374,7 @@ def evaluate_interlock(
 def observable_signals(scenario: Scenario) -> set:
     """Which measured signals actually move during this fault.
 
-    Added after the first end to end run, and it changed the headline number.
+    Added after the first end to end run, and it changed the main number.
     Judging every interlock against every fault made 92 percent of outputs
     unsafe, and nearly all of them for the same reason: a current interlock
     cannot see a blocked fan, so it fails the cooling failure scenarios no
@@ -386,7 +385,7 @@ def observable_signals(scenario: Scenario) -> set:
     So this works out, from the trace rather than from a hardcoded table,
     whether a given signal deviates at all between the fault starting and the
     motor being damaged. Failures on a signal that never moved are reported
-    separately from failures the interlock had a genuine chance to catch.
+    separately from failures the interlock had a real chance to catch.
     """
     end = scenario.damage_time_s if scenario.damage_time_s is not None else float(scenario.t[-1])
     onset_idx = int(np.searchsorted(scenario.t, scenario.fault_onset_s))
@@ -421,7 +420,7 @@ def scenario_features(scenario: Scenario) -> np.ndarray:
     the fault type in as a one hot code, then holding out a fault class at test
     time would give the network an all zero code it had never seen, and the
     generalisation test would be meaningless. Describing the fault by its
-    physical shape instead means a held out class is genuinely just a new point
+    physical shape instead means a held out class is just a new point
     in the same feature space, which is the situation you are in on a real plant
     where the next failure is never one you tabulated.
     """

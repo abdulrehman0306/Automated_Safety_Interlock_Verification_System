@@ -142,7 +142,7 @@ class Requirement:
 
     requires_delay and expected_signal are the only pieces of intent the rule
     checker gets. Everything else it has to work out from the code, which is the
-    honest situation: in practice nobody hands a verifier a machine readable
+    real situation: in practice nobody hands a verifier a machine readable
     spec, they hand it a sentence.
     """
 
@@ -614,7 +614,7 @@ def check_code(src: str, requirement: Requirement) -> List[Finding]:
     # The trip is correct and the <= is a perfectly sensible interlock on
     # resetting before the winding has cooled. Flagging it called good
     # engineering dangerous, and worse, it let the rule checker take credit for
-    # catching genuinely unsafe outputs for a reason that was not true.
+    # catching unsafe outputs for a reason that was not true.
     params = extract_parameters(src, parsed)
     if params is not None:
         tag = TAGS.get(params.signal)

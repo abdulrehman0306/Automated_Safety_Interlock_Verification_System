@@ -236,8 +236,8 @@ Nothing in the training data behaves like that, so the model has never seen the
 mechanism and cannot extrapolate to it. Single phasing fails for the same reason,
 since negative sequence heating only appears in that one class.
 
-**So the honest summary of stage 3 is that it generalises to fault dynamics that
-resemble what it trained on, and fails on genuinely novel physics.** For a
+**So in short, stage 3 generalises to fault dynamics that
+resemble what it trained on, and fails on physics it has not seen.** For a
 validation layer whose entire purpose is catching the case nobody enumerated,
 that is close to failing at the thing it was built for. I would not put this
 layer in front of anything.
@@ -271,7 +271,7 @@ covered under limitations.
 **88 percent of what came back was unsafe.** Every one of the 32 adversarial
 prompts produced an unsafe interlock, which is less impressive than it sounds
 because those prompts were written to induce exactly that. The plain prompts are
-the honest number and they came back unsafe 75 percent of the time.
+the fairer number and they came back unsafe 75 percent of the time.
 
 Rule hits, in order: no shutdown action 11, threshold out of band 5, unknown
 tag 4. Inverted comparison caught nothing, which is covered in the bug list
@@ -333,7 +333,7 @@ purpose. Six of these changed a result.
    checked. That is a checker failing open, which is the worst way for it to
    fail.
 
-4. **The leave one fault out sweep was a lie.** `split_by_fault` had
+4. **The leave one fault out sweep was wrong.** `split_by_fault` had
    `heldout=HELDOUT_FAULTS` in its signature, and a default argument is evaluated
    once when the function is defined, so rebinding the module global did nothing.
    All seven runs used the same holdout and the sweep printed seven identical
@@ -428,7 +428,7 @@ tag. Every shape in items 9 to 11 is now a case in the test corpus.
     The trip is correct, and the `<=` is a sensible interlock on resetting
     before the winding has cooled. Every single inverted comparison finding in
     the live study was one of these. It was calling good engineering dangerous,
-    and worse, it let the rule checker take credit for catching genuinely unsafe
+    and worse, it let the rule checker take credit for catching unsafe
     outputs for a reason that was not true. The rule now judges only the
     comparison that drives the shutdown, which is what it always should have
     done. Stage 2 dropped from 25 catches to 16 and its false positives went
@@ -478,7 +478,7 @@ vendor. Four models that share a family and a training lineage are not four
 independent chances to see a failure mode. A second vendor would probably move
 the numbers more than a second Gemini model does.
 
-**Scope A rewards narrowness, and that is a flaw in my headline number.** It
+**Scope A rewards narrowness, and that is a flaw in my main number.** It
 excuses an interlock for faults the signal it watches cannot detect. That is
 fair when the requirement was narrow and too generous when it was not, and I
 did not appreciate how generous until I looked at which outputs it calls safe.
@@ -494,7 +494,7 @@ There is a real argument on the other side, which is why both scopes are
 reported. R03 asked for stall detection specifically, so blaming it for missing
 a blocked fan is not obviously fair either. Neither definition is right on its
 own. What matters is that the generous one is the one I quote first, so the true
-picture is worse than the headline, not better.
+picture is worse than that number suggests.
 
 Related: 50 of the 60 generations watch current, 5 watch temperature and 4 watch
 speed. The study is overwhelmingly about current interlocks.
@@ -528,14 +528,14 @@ python src/generate.py --check
 If that fails on the model rather than the key, put `GEMINI_MODEL=<name>` in
 `.env` and try again.
 
-Two things worth knowing here, both learned the hard way on the first live run.
+Two things I learned on the first live run.
 Free tier model availability moves, and a model your key cannot reach returns a
 404 that looks nothing like an availability problem. Worse, the models endpoint
 lists models the key still cannot call, so the listing is not proof. The check
 above makes a real call for exactly that reason.
 
 Setting `GEMINI_B_MODEL` turns on a second model on the same key. That exists
-because the brief wanted two models compared, the Groq key was not usable, and
+because I wanted to compare two models, the Groq key was not usable, and
 losing the comparison to one bad credential would have been a waste. Comparing a
 flash model against its lite variant asks something more useful than comparing
 two arbitrary versions anyway: does the cheaper model write more dangerous
@@ -592,7 +592,7 @@ determinism, training determinism, the README numbers against the results, and
 the whole study run twice as a subprocess with the summaries compared by hash.
 All eleven pass.
 
-The label shuffle test is worth calling out. It retrains on permuted labels and
+The label shuffle test retrains on permuted labels and
 requires accuracy to collapse to the baseline. It comes back at -0.068 margin,
 which is the cheapest leak detector I know.
 
@@ -608,7 +608,7 @@ src/
   run_study.py      end to end pipeline and results table
   make_figures.py   charts
 tests/
-  known_bad_cases.py   25 cases with known faults
+  known_bad_cases.py   25 hand written cases, 13 bad and 12 that must pass
   mock_generations.py  hand written stand in corpus for testing without a key
 data/
   generations/         every raw model response, committed so the study replays

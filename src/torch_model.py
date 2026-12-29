@@ -19,7 +19,6 @@ any number near that means the network learned nothing.
 
 from __future__ import annotations
 
-import json
 import os
 import sys
 from dataclasses import dataclass, asdict
@@ -31,7 +30,7 @@ import torch.nn as nn
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from fault_sim import FEATURE_NAMES, build_dataset
+from fault_sim import build_dataset
 
 # Held out at test time. Single phasing is the interesting one: the measured
 # phase current only rises to about 1.7 times rated, which does not look

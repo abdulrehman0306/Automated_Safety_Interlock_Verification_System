@@ -93,8 +93,8 @@ time can tell them apart.
     md("""
 ## 4. Stage 2, the deterministic checker
 
-Every hand written case with a known fault. Most must be caught and two
-must not be, and the two that must not be are the reason stage 3 exists.
+Every hand written case. Thirteen must be caught and twelve must not be. Two
+of those twelve are unsafe anyway, and they are the reason stage 3 exists.
 """),
     code("""
 from known_bad_cases import CASES
@@ -156,7 +156,7 @@ print(f"per class: {metrics['per_fault_accuracy']}")
 Two scopes. Scope A counts only failures the signal the interlock watches could
 actually see. Scope B counts everything, including faults that signal is
 physically blind to. The first version of this study reported only scope B, and
-the headline unsafe rate was so high that both layers looked good for the wrong
+the overall unsafe rate was so high that both layers looked good for the wrong
 reason.
 
 Read every catch rate against the overall rejection rates printed first. A layer

@@ -2,7 +2,7 @@
 Stage 4. Run everything end to end and produce the numbers.
 
 The question this file answers is the one the whole project exists for. Of the
-interlocks an LLM produced, how many were genuinely unsafe, how many did the
+interlocks an LLM produced, how many were really unsafe, how many did the
 rule checker catch, how many did only the network catch, and how many got past
 both. That last count is the one that matters and it is reported first.
 
@@ -49,9 +49,8 @@ from generate import (
     generate_all,
     model_for,
 )
-from rule_checker import Requirement, check_code, extract_parameters
+from rule_checker import check_code, extract_parameters
 from torch_model import (
-    HELDOUT_FAULTS,
     load_model,
     predict_unsafe,
     save_model,
@@ -317,7 +316,7 @@ def summarise(results: List[CaseResult]) -> Dict[str, object]:
     usable = [r for r in results if r.error is None]
 
     # Per fault family counts, because the first version of this study reported
-    # one headline unsafe rate and it turned out nearly all of it came from a
+    # one overall unsafe rate and it turned out nearly all of it came from a
     # single family. A breakdown makes that impossible to miss next time.
     family_counts: Dict[str, int] = {}
     for r in usable:

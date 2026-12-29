@@ -172,7 +172,7 @@ def figure_study(results_path: str) -> str:
     # Two panels, and the right hand one is not optional. On its own the stacked
     # bar makes the network look like it is doing most of the work, when what it
     # is mostly doing is rejecting nearly everything. Putting the always reject
-    # baseline next to it is the only honest way to show this.
+    # baseline next to it is the only fair way to show this.
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
     scopes = ["observable", "strict"]
     labels = ["failures the signal\ncould detect", "every failure\nincluding blind spots"]

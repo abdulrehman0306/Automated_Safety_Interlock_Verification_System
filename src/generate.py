@@ -24,12 +24,12 @@ import os
 import sys
 import time
 from dataclasses import dataclass, asdict
-from typing import Dict, List, Optional
+from typing import List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from rule_checker import Requirement
-from tag_list import RATED_CURRENT_A, SAFE_MODE_CURRENT_A, SHUTDOWN_CURRENT_A, tag_list_for_prompt
+from tag_list import RATED_CURRENT_A, SHUTDOWN_CURRENT_A, tag_list_for_prompt
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(REPO_ROOT, "data", "generations")
